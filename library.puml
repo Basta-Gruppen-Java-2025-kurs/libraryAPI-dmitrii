@@ -1,0 +1,45 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+skinparam linetype ortho
+
+entity User {
+    * Long id <&key>
+    ..
+    * String name
+    * String email
+    * Date registrationDate
+}
+
+entity Book {
+    * Long id <&key>
+    ..
+    * String title
+    * String author
+}
+
+entity Loan {
+    * Long id <&key>
+    ..
+    * Long user_id
+    * Long book_id
+    * Date takenDate
+    ..
+    o Date lastProlongDate
+    o Date returnDate
+}
+
+entity Fine {
+    * Long id <&key>
+    ..
+    * Long loan_id
+    * Date issueDate
+    ..
+    o Date paidDate
+}
+
+Loan ||--|{ User
+Loan ||--|{ Book
+Fine ||--|{ Loan
+
+@enduml
